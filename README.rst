@@ -174,3 +174,40 @@ MNE-Python is **BSD-licenced** (BSD-3-Clause):
 .. _MNE documentation: https://mne.tools/dev/overview/index.html
 .. _installation guide: https://mne.tools/dev/install/index.html
 .. _pip: https://pip.pypa.io/en/stable/
+
+Project Setup & Testing
+=======================
+
+1. Install Project Dependencies
+--------------------------------
+
+.. code-block:: bash
+
+   pip install -r requirements.txt
+
+
+2. Download MNE Sample Datasets
+---------------------------------
+
+Some tests require sample data. Download them before running tests:
+
+.. code-block:: bash
+
+   python -c "import mne; mne.datasets.sample.data_path(force_update=True)"
+
+- Downloads data to ``~/mne_data`` (your home folder).
+- Tests that need data will now run properly.
+
+
+3. Run All Tests
+-----------------
+
+.. code-block:: bash
+
+   # From the project root
+   pytest mne\tests -v --disable-warnings -p no:warnings
+
+**Options explained:**
+
+- ``mne\tests`` — folder containing all test files
+- ``-v`` — verbose output showing test names and results
